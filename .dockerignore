@@ -8,7 +8,6 @@
 !copilot-adapter.mjs
 !image-errors.mjs
 !openclaw-profile.mjs
-!preflight.mjs
 !profile-preflight.mjs
 !runtime-pins.json
 !trusted-runtime.mjs

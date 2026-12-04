@@ -45,6 +45,8 @@ A Windows host can use a supported Linux gateway in Docker or WSL2. You need an 
 }
 ```
 
+A community ClawHub install reports trust reason `provenance-invalid` in `openclaw plugins inspect` and the gateway startup log. OpenClaw assigns that reason to every community ClawHub plugin, not only to damaged installs ([openclaw/openclaw#164811](https://github.com/openclaw/openclaw/issues/164811), closed as not planned). Reinstalling won't clear it.
+
 Add `github-copilot-image` to `plugins.allow` if using an allowlist. Preserve other plugin and model settings. If migrating from the experimental ingress plugin, disable `agency-copilot-images` and remove only the `image_generate` denies previously added by that deployment. The native tool handles normal OpenClaw permissions for all callers. Chat model configuration is independent.
 
 3. On macOS replace `workRoot` with `/private/tmp/copilot-image-jobs-UID` (replace `UID` with the non-root gateway user's numeric ID). On Windows, set `cliPath` to the full installed `copilot.exe` path and `workRoot` to a full path such as `C:\Users\your-user\AppData\Local\copilot-image-jobs`. Windows and macOS job storage is private and temporary but is not guaranteed to be RAM-backed. As the gateway OS user, run `node profile-preflight.mjs EXPECTED_LOGIN PROFILE_ID AGENT_ID [CLI_PATH]` from the installed plugin directory to check identity and confirm the runtime supports the advertised reference limit without generating an image. Preflight uses a separate private temporary directory. The plugin resolves only the named OpenClaw Copilot profile. No extra PAT or login is needed. A saved standalone Copilot CLI login is not supported.

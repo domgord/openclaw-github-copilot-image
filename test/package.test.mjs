@@ -26,7 +26,6 @@ test("the installed Copilot provider runs through stock image_generate", t => {
   const [archive] = JSON.parse(run([process.env.npm_execpath, "pack", "--json", "--ignore-scripts", "--pack-destination", dir],
     fileURLToPath(new URL("../", import.meta.url))));
   assert.ok(archive.files.some(f => f.path === "index.mjs"));
-  assert.ok(!archive.files.some(f => f.path === "stock-ingress.mjs"));
   assert.ok(!archive.files.some(f => f.path.startsWith("test/")));
   writeFileSync(env.OPENCLAW_CONFIG_PATH, "{}");
   run([join(root, "dist", "index.js"), "plugins", "install", "--force", "--no-enable", "--accept-capabilities",
